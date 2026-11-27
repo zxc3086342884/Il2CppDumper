@@ -10,9 +10,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    # 1. 升级 checkout 到 v4 或 v5
+    - uses: actions/checkout@v4
     
-    - uses: actions/setup-java@v3
+    # 2. 升级 setup-java 到 v4 或 v5 (推荐 v4 或 v5)
+    - uses: actions/setup-java@v4
       with:
         distribution: temurin
         java-version: 11
@@ -38,6 +40,8 @@ jobs:
         sed -i "s/com.game.packagename/${{ github.event.inputs.package_name }}/g" module/src/main/cpp/game.h
         ./gradlew :module:assembleRelease
     
+    # 3. upload-artifact 已经是 v4，如果警告还在，可以尝试换成 v4.4.3 或者等官方修复，
+    # 目前 v4 版本仍然会触发 Node 20 警告，但通常不影响使用。
     - uses: actions/upload-artifact@v4
       with:
         name: zygisk-il2cppdumper
